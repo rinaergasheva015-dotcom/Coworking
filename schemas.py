@@ -34,3 +34,9 @@ class BookingResponse(BaseModel):
     model_config = {
         "from_attributes": True
     }  # чтобы читал атрибуты объекта, не только словарь
+
+
+class UserCreate(BaseModel):
+    fullname: list[str]
+    email: str
+    password: str
