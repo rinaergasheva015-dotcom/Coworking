@@ -1,6 +1,6 @@
 from __future__ import annotations
 from enum import Enum
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import (
     String,
     Integer,
@@ -16,13 +16,9 @@ from sqlalchemy import (
 from typing import List
 from datetime import datetime
 from decimal import Decimal
+from database import Base
 
 # здесь описываются все классы/объекты/сущности в бд
-
-
-# Это главный класс, от которого наследуются все таблицы
-class Base(DeclarativeBase):
-    pass
 
 
 workspace_amenities = Table(

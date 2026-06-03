@@ -1,6 +1,7 @@
 from decimal import Decimal
 from pydantic import BaseModel
 from datetime import datetime
+from models import UserRole
 
 
 class WorkspaceFilter(BaseModel):
@@ -37,6 +38,15 @@ class BookingResponse(BaseModel):
 
 
 class UserCreate(BaseModel):
-    fullname: list[str]
+    fullname: str
     email: str
     password: str
+
+
+class UserResponse(BaseModel):
+    id: int
+    fullname: str
+    email: str
+    role: UserRole
+
+    model_config = {"from_attributes": True}
